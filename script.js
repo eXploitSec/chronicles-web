@@ -101,12 +101,16 @@ window.addEventListener('load', () => {
     video.play().catch(() => {});
   }
   if (preloader) {
+    const holdDuration = 4000; 
+    const fadeDuration = 450; 
+
     setTimeout(() => {
       preloader.style.opacity = '0';
-    }, 360);
+    }, holdDuration);
+
     setTimeout(() => {
       preloader.style.display = 'none';
-    }, 820);
+    }, holdDuration + fadeDuration);
   }
 });
 
