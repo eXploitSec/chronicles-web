@@ -222,7 +222,7 @@ function triggerSampLaunch() {
     if (!appOpened && !document.hidden) {
       showToast('SA-MP app not detected. Please install SA-MP first.');
     }
-  }, 1600);
+  }, 1200);
 
   function cleanup() {
     clearTimeout(fallbackTimer);
