@@ -31,8 +31,8 @@ let currentTiltY = 0;
 let rafId = null;
 
 function animateCardTilt() {
-  currentTiltX += (targetTiltX - currentTiltX) * 0.12;
-  currentTiltY += (targetTiltY - currentTiltY) * 0.12;
+  currentTiltX += (targetTiltX - currentTiltX) * 0.1;
+  currentTiltY += (targetTiltY - currentTiltY) * 0.1;
 
   if (liquidCard) {
     liquidCard.style.transform = `perspective(1000px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
@@ -59,8 +59,8 @@ if (liquidCard && supportsFinePointer) {
 
     const normX = (x / rect.width - 0.5) * 2;
     const normY = (y / rect.height - 0.5) * 2;
-    targetTiltX = -normY * 4.5;
-    targetTiltY = normX * 4.5;
+    targetTiltX = -normY * 2.5;
+    targetTiltY = normX * 2.5;
 
     if (!rafId) {
       rafId = requestAnimationFrame(animateCardTilt);
@@ -81,8 +81,8 @@ if (liquidCard && supportsFinePointer) {
 
 if (supportsFinePointer && (orb1 || orb2)) {
   window.addEventListener('pointermove', (e) => {
-    const offsetX = (e.clientX / window.innerWidth - 0.5) * 24;
-    const offsetY = (e.clientY / window.innerHeight - 0.5) * 24;
+    const offsetX = (e.clientX / window.innerWidth - 0.5) * 16;
+    const offsetY = (e.clientY / window.innerHeight - 0.5) * 16;
     if (orb1) {
       orb1.style.marginLeft = `${offsetX}px`;
       orb1.style.marginTop = `${offsetY}px`;
@@ -101,8 +101,8 @@ window.addEventListener('load', () => {
     video.play().catch(() => {});
   }
   if (preloader) {
-    const holdDuration = 4000; 
-    const fadeDuration = 450; 
+    const holdDuration = 4000;
+    const fadeDuration = 450;
 
     setTimeout(() => {
       preloader.style.opacity = '0';
@@ -152,7 +152,7 @@ if (copyIpBtn) {
       await navigator.clipboard.writeText(FULL_IP);
       copyIpBtn.classList.add('copied');
       setTimeout(() => copyIpBtn.classList.remove('copied'), 900);
-      showToast('IP Server berhasil disalin!');
+      showToast('Server IP copied!');
     } catch {
       const tempInput = document.createElement('input');
       tempInput.value = FULL_IP;
@@ -162,7 +162,7 @@ if (copyIpBtn) {
       document.body.removeChild(tempInput);
       copyIpBtn.classList.add('copied');
       setTimeout(() => copyIpBtn.classList.remove('copied'), 900);
-      showToast('IP Server berhasil disalin!');
+      showToast('Server IP copied!');
     }
   });
 }
@@ -199,23 +199,57 @@ if (closeModalBtn && iosModal) {
   });
 }
 
+function triggerSampLaunch() {
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    openIosModal();
+    return;
+  }
+
+  let appOpened = false;
+
+  const onAppSwitch = () => {
+    if (document.hidden || document.hasFocus() === false) {
+      appOpened = true;
+      cleanup();
+    }
+  };
+
+  const fallbackTimer = setTimeout(() => {
+    cleanup();
+    if (!appOpened && !document.hidden) {
+      showToast('SA-MP app not detected. Please install SA-MP first.');
+    }
+  }, 1600);
+
+  function cleanup() {
+    clearTimeout(fallbackTimer);
+    window.removeEventListener('blur', onAppSwitch);
+    document.removeEventListener('visibilitychange', onAppSwitch);
+  }
+
+  window.addEventListener('blur', onAppSwitch, { once: true });
+  document.addEventListener('visibilitychange', onAppSwitch);
+
+  if (isAndroid) {
+    window.location.href = `intent://${FULL_IP}#Intent;scheme=samp;package=ro.alynsampmobile.launcher;end`;
+    setTimeout(() => {
+      if (!appOpened && !document.hidden) {
+        window.location.href = `samp://${FULL_IP}`;
+      }
+    }, 600);
+  } else {
+    window.location.href = `samp://${FULL_IP}`;
+  }
+}
+
 if (playBtn) {
   playBtn.addEventListener('click', (e) => {
     e.preventDefault();
     startMusic();
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-    if (isAndroid) {
-      window.location = `intent://${FULL_IP}#Intent;scheme=samp;package=ro.alynsampmobile.launcher;end`;
-      setTimeout(() => {
-        window.location = `samp://${FULL_IP}`;
-      }, 800);
-    } else if (isIOS) {
-      openIosModal();
-    } else {
-      window.location = `samp://${FULL_IP}`;
-    }
+    triggerSampLaunch();
   });
 }
 
@@ -236,7 +270,7 @@ async function updatePlayers() {
       el.textContent = `${players} / ${maxplayers} Online`;
       if (dot) {
         dot.style.background = '#10b981';
-        dot.style.boxShadow = '0 0 10px #10b981';
+        dot.style.boxShadow = '0 0 8px rgba(16, 185, 129, 0.65)';
       }
     } else {
       el.textContent = 'Server Online • Join Now';
@@ -262,8 +296,8 @@ async function updateDiscord() {
       typeof data.approximate_presence_count === 'number' &&
       typeof data.approximate_member_count === 'number'
     ) {
-      const online = data.approximate_presence_count.toLocaleString('id-ID');
-      const members = data.approximate_member_count.toLocaleString('id-ID');
+      const online = data.approximate_presence_count.toLocaleString('en-US');
+      const members = data.approximate_member_count.toLocaleString('en-US');
       el.innerHTML = `<span class="pulse-dot"></span> ${online} Online • ${members} Members`;
     } else {
       el.innerHTML = '<span class="pulse-dot"></span> Join Discord';
