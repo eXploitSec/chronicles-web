@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Chronicles Roleplay - SA-MP Indonesia</title>
   <meta property="og:title" content="Chronicles Roleplay">
-  <meta property="og:description" content="Server SA-MP Roleplay Indonesia. 100 slot, aktif 24/7.">
+  <meta property="og:description" content="Indonesian SA-MP Roleplay Server. Since 2025.">
   <meta property="og:image" content="img/logo.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
       <div class="loading-bar">
         <div class="loading-progress"></div>
       </div>
-      <p>Loading Chronicles...</p>
+      <p>Preparing Chronicles...</p>
     </div>
   </div>
 
@@ -41,7 +41,6 @@
   <div id="overlay-dark"></div>
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
-  <div class="ambient-orb orb-3"></div>
 
   <audio id="bg-music" loop preload="auto">
     <source src="audio/audio.mp3" type="audio/mpeg">
@@ -49,10 +48,8 @@
 
   <main class="liquid-card" id="liquidCard">
     <div class="liquid-sheen"></div>
-    <div class="liquid-rim"></div>
 
     <div class="logo">
-      <div class="logo-halo"></div>
       <img src="img/logo.png" onerror="this.src='img/logo.png'" alt="Chronicles Roleplay">
     </div>
 
@@ -66,7 +63,7 @@
         <span class="dot"></span>
         <span id="playerCount">Connecting...</span>
       </div>
-      <button id="copyIpBtn" class="copy-ip-btn" title="Salin IP Server">
+      <button id="copyIpBtn" class="copy-ip-btn" title="Copy Server IP">
         <span id="ipText">Comingsoon:7xxx</span>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -77,19 +74,17 @@
 
     <div class="buttons">
       <a id="playBtn" class="btn btn-play glass-btn" href="#">
-        <span class="btn-shine"></span>
         <img src="https://lunarpride.net/assets/icons/samp.webp" alt="SA-MP">
         <span>Play Now</span>
       </a>
 
       <a href="https://discord.gg/PD2hjy8HqP" class="btn btn-discord glass-btn" target="_blank" rel="noopener">
-        <span class="btn-shine"></span>
         <img src="https://lunarpride.net/assets/icons/discord.svg" alt="Discord">
         <span>Join Our Discord</span>
       </a>
 
       <div class="discord-count" id="discordCount">
-        <span class="pulse-dot"></span> Memuat data Discord...
+        <span class="pulse-dot"></span> Loading Discord data...
       </div>
     </div>
 
@@ -111,18 +106,18 @@
     </footer>
   </main>
 
-  <div id="toast" class="toast-glass">IP Server berhasil disalin!</div>
+  <div id="toast" class="toast-glass">Server IP copied!</div>
 
   <div id="iosModal" class="modal-backdrop" style="display: none;">
     <div class="modal-glass">
-      <h3>Perangkat iOS Terdeteksi</h3>
-      <p>iPhone/iPad tidak mendukung peluncuran aplikasi SA-MP secara langsung melalui browser.</p>
+      <h3>iOS Device Detected</h3>
+      <p>iPhone/iPad does not support launching SA-MP directly from the browser.</p>
       <div class="modal-steps">
-        <div>1. Gunakan <strong>PC/Laptop</strong> atau <strong>Android</strong> untuk bermain.</div>
-        <div>2. Masukkan IP Server secara manual:</div>
+        <div>1. Use a <strong>PC/Laptop</strong> or <strong>Android</strong> device to play.</div>
+        <div>2. Enter the Server IP manually:</div>
       </div>
       <div class="modal-ip-box" id="modalIpDisplay">Comingsoon:7xxx</div>
-      <button id="closeModalBtn" class="btn btn-play glass-btn" style="width: 100%; margin-top: 14px;">Mengerti</button>
+      <button id="closeModalBtn" class="btn btn-play glass-btn" style="width: 100%; margin-top: 14px;">Got It</button>
     </div>
   </div>
 
